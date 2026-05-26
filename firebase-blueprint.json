@@ -1,0 +1,32 @@
+{
+  "entities": {
+    "Idea": {
+      "title": "Idea",
+      "description": "A structured card representing a user's captured idea, note, or chore with intelligently parsed timelines.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier of the idea" },
+        "rawText": { "type": "string", "description": "Full raw textual input transcript" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp in UTC format" },
+        "title": { "type": "string", "description": "Engaging automatically generated short title" },
+        "summary": { "type": "string", "description": "Smart structured synthesis" },
+        "category": { "type": "string", "description": "Categorization of the card" },
+        "tags": { "type": "array", "description": "Procedural tag keywords" },
+        "hasReminder": { "type": "boolean", "description": "Status of the systematic reminder alert alarm" },
+        "deadlineText": { "type": "string", "description": "Intelligent reminder deadline text description" },
+        "predictedReminderTime": { "type": "string", "format": "date-time", "description": "Computed absolute timer timestamp when alert fires" },
+        "isCompleted": { "type": "boolean", "description": "Marked resolution status" },
+        "reminded": { "type": "boolean", "description": "Whether the notification sound or alert is shown" },
+        "weight": { "type": "number", "description": "The exact frequency weight count of similarity matches" },
+        "occurrences": { "type": "array", "description": "A sub-list track of repeated exact similarity phrases" }
+      },
+      "required": ["id", "rawText", "createdAt", "title", "summary", "category", "tags", "hasReminder", "deadlineText", "isCompleted", "reminded"]
+    }
+  },
+  "firestore": {
+    "/ideas/{ideaId}": {
+      "schema": "Idea",
+      "description": "Top-level collection that hosts all shared ideas across devices."
+    }
+  }
+}

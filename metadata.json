@@ -1,0 +1,6 @@
+{
+  "name": "Idea Capture & Tracker",
+  "description": "A smart idea book that captures voice and text thoughts, structure-tags content using Gemini, and intelligently manages reminders.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

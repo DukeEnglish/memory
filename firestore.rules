@@ -1,0 +1,45 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Global Catch-all safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidIdea(data) {
+      return data.id is string
+        && data.rawText is string
+        && data.title is string
+        && data.summary is string
+        && data.category is string
+        && data.tags is list
+        && data.userId is string;
+    }
+
+    // Permit CRUD access for ideas synced across web and mobile on a per-user basis
+    match /ideas/{ideaId} {
+      allow list: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow get: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isSignedIn() && isValidId(ideaId) && isValidIdea(incoming()) && incoming().userId == request.auth.uid;
+      allow update: if isSignedIn() && isValidId(ideaId) && isValidIdea(incoming()) && incoming().userId == request.auth.uid && incoming().userId == existing().userId;
+      allow delete: if isSignedIn() && isValidId(ideaId) && existing().userId == request.auth.uid;
+    }
+  }
+}
